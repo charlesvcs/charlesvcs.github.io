@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charles</title>
+  <meta name="description" content="Charles, élève ingénieur à l'ENAC.">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: grid; place-items: center; padding: 2rem 16px; }
+    main { width: min(100%, 30rem); }
+
+    h1 { margin-bottom: .6rem; }
+    .emoji {
+      height: 1.6rem;
+      width: 1.6rem;
+      margin-left: .5rem;
+      vertical-align: -.45rem;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    nav {
+      margin-top: 1.1rem;
+      padding-top: .9rem;
+      border-top: 1px solid var(--rule);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .4rem 1.75rem;
+    }
+    .sub {
+      margin-top: .35rem;
+      padding-left: .1ch;
+    }
+    .sub::before { content: "↳"; color: var(--muted); margin-right: 1.1ch; }
+    .sub .row { display: inline-flex; gap: .4rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Salut, moi c'est <span>Charles</span>.<img class="emoji" src="assets/cal.gif" alt="" width="220" height="220"></h1>
+    <p>Élève ingénieur à l'ENAC.<br>Le plus simple pour me joindre, c'est par email ou par Matrix.</p>
+
+    <nav aria-label="Liens">
+      <div class="row">
+        <button class="toggle" aria-expanded="false" aria-controls="p-code">Code</button>
+        <button class="toggle" aria-expanded="false" aria-controls="p-enac">ENAC</button>
+        <a id="mail" href="#">Email</a>
+        <span class="soon">Matrix<small>soon</small></span>
+      </div>
+
+      <div id="p-code" class="sub reveal" hidden>
+        <span class="row">
+          <a href="https://codeberg.org/charlesvcs" rel="noreferrer" target="_blank">Codeberg</a>
+          <a href="https://github.com/charlesvcs" rel="noreferrer" target="_blank">GitHub</a>
+        </span>
+      </div>
+
+      <div id="p-enac" class="sub reveal" hidden>
+        <span class="row">
+          <a href="enac/anglais.html">Anglais</a>
+        </span>
+      </div>
+    </nav>
+  </main>
+
+  <script>
+    // Adresse assemblée au chargement, pour éviter les robots qui moissonnent le HTML.
+    (function () {
+      var u = "vuycharles", d = ["icloud", "com"].join(".");
+      var a = document.getElementById("mail");
+      a.href = "mailto:" + u + "@" + d;
+      a.title = u + "@" + d;
+    })();
+
+    // Un seul volet ouvert à la fois.
+    (function () {
+      var toggles = document.querySelectorAll(".toggle");
+      function set(btn, open) {
+        var p = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", open);
+        if (open) {
+          p.hidden = false;
+          requestAnimationFrame(function () { p.classList.add("in"); });
+        } else {
+          p.classList.remove("in");
+          p.hidden = true;
+        }
+      }
+      toggles.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          toggles.forEach(function (b) { if (b !== btn) set(b, false); });
+          set(btn, open);
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") toggles.forEach(function (b) { set(b, false); });
+      });
+    })();
+
+    console.log("%cCurieux ? Le code est ici → codeberg.org/charlesvcs", "font-family:monospace;color:#e8b86a");
+  </script>
+</body>
+</html>

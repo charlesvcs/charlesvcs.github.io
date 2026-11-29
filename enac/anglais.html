@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English e-portfolio</title>
+  <meta name="description" content="Charles — English e-portfolio, MCTA 25C, ENAC.">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body { padding: clamp(2rem, 9vh, 6rem) 16px 4rem; }
+    main { width: min(100%, 38rem); margin: 0 auto; }
+
+    .back { display: inline-block; margin-bottom: 2rem; color: var(--muted); }
+    .back:hover { color: var(--link); }
+
+    h1 { margin-bottom: .4rem; }
+
+    [role="tablist"] {
+      display: flex;
+      gap: 1.75rem;
+      margin: 1.6rem 0 1.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    [role="tab"] {
+      position: relative;
+      padding: 0 0 .55rem;
+      color: var(--muted);
+    }
+    [role="tab"]:hover { color: var(--fg); }
+    [role="tab"][aria-selected="true"] { color: var(--strong); }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .lead { margin-bottom: 2rem; }
+
+    section + section { margin-top: 2.2rem; }
+    h2 {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .7rem;
+    }
+
+    .rows { list-style: none; }
+    .rows > li {
+      display: grid;
+      grid-template-columns: 8ch 1fr;
+      gap: 0 1.5ch;
+      padding: .5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .rows > li:last-child { border-bottom: 1px solid var(--rule); }
+    .rows .k { color: var(--muted); }
+    .rows .t { color: var(--strong); }
+    .rows .d { display: block; color: var(--fg); }
+
+    details { margin-top: .35rem; }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--link);
+      width: fit-content;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; margin-left: .45ch; color: var(--muted); }
+    details[open] summary::after { content: "−"; color: var(--accent); }
+    .doc {
+      margin-top: .6rem;
+      padding-left: 1.5ch;
+      border-left: 1px solid var(--rule);
+    }
+    .doc p + p, .doc dl + p, .doc p + dl { margin-top: .6rem; }
+    .doc dt { color: var(--muted); }
+    .doc dd + dt { margin-top: .4rem; }
+    .doc q { font-style: italic; }
+
+    .empty { color: var(--muted); }
+
+    @media (max-width: 30rem) {
+      .rows > li { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">← Charles</a>
+
+    <h1>English <span>e-portfolio</span></h1>
+    <p>MCTA 25C, ENAC. What I worked on in English, semester by semester.</p>
+
+    <div role="tablist" aria-label="Semester">
+      <button role="tab" id="t-s6" aria-controls="s6" aria-selected="true">S6</button>
+      <button role="tab" id="t-s7" aria-controls="s7" aria-selected="false" tabindex="-1">S7</button>
+    </div>
+
+    <!-- ───────────── S6 ───────────── -->
+    <div role="tabpanel" id="s6" aria-labelledby="t-s6" tabindex="0">
+      <p class="lead">Semester 6, spring 2026. Two strands, Aero English and General English, plus seven tutorials preparing the MTF.</p>
+
+      <section>
+        <h2>Aero English</h2>
+        <ul class="rows">
+          <li>
+            <span class="k">L1–5</span>
+            <span><span class="t">Aviation Basics</span>
+              <span class="d">Discover Aviation review quiz, Aviation Basics quiz, picture description.</span>
+              <details>
+                <summary>Lesson notes, 26 Feb</summary>
+                <div class="doc">
+                  <dl>
+                    <dt>Objective</dt><dd>Parts of the aircraft.</dd>
+                    <dt>Aviation News</dt><dd>Stowaways hiding in the wheel wells of commercial flights. Only about 23% survive the cold and the lack of oxygen.</dd>
+                    <dt>Vocabulary</dt><dd>hypothermia, jet blast, prevailing wind, purser, slush, expedite, vacate, bearing strength, overhead bin, bowser, fore / aft galley, flight deck, airframe, pylon, radome, cowling, loadmaster</dd>
+                    <dt>Pronunciation</dt><dd>fuselage, engine</dd>
+                    <dt>Grammar</dt><dd><q>fifty below</q> vs <q>below fifty</q></dd>
+                    <dt>Fluency</dt><dd><q>hits the spot</q></dd>
+                  </dl>
+                </div>
+              </details>
+            </span>
+          </li>
+          <li>
+            <span class="k">L6–10</span>
+            <span><span class="t">Preflight</span></span>
+          </li>
+          <li>
+            <span class="k">L11–14</span>
+            <span><span class="t">Take-off &amp; Climb</span>
+              <span class="d">Take-off &amp; Climb quiz, presentation.</span></span>
+          </li>
+          <li>
+            <span class="k">All term</span>
+            <span><span class="t">Aviation News &amp; Live Traffic</span>
+              <span class="d">News briefs on a rota; Live Traffic message production, two assessed sessions.</span></span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>General English</h2>
+        <ul class="rows">
+          <li>
+            <span class="k">L1</span>
+            <span><span class="t">Phrasal verb anecdote &amp; discussion question</span>
+              <details>
+                <summary>Read it</summary>
+                <div class="doc">
+                  <p>Once I went to Praha (Prague) with some friends, and one of them wanted to use local money instead of credit cards. After landing, he came up with an ATM which was also doing exchange services and he was counting on it to get korunas. Due to multiple reasons, his cards got blocked into the ATM. He wasn’t able to get it back and put up a whole trip being in debt on Tricount.</p>
+                  <p><span class="muted">Question —</span> Which situation or landscape provoked the biggest de-realization you’ve been through during a trip?</p>
+                </div>
+              </details>
+            </span>
+          </li>
+          <li>
+            <span class="k">L5</span>
+            <span><span class="t">Opinion statement &amp; podcast</span></span>
+          </li>
+          <li>
+            <span class="k">L6</span>
+            <span><span class="t">Multimodal compilation</span></span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tutorials</h2>
+        <ul class="rows">
+          <li>
+            <span class="k">T1–7</span>
+            <span><span class="t">MTF preparation</span>
+              <span class="d">Fluency topics, audio snippets, article and picture, as in the test.</span></span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ───────────── S7 ───────────── -->
+    <div role="tabpanel" id="s7" aria-labelledby="t-s7" tabindex="0" hidden>
+      <p class="lead">Semester 7, autumn 2026. In progress — entries are added as the term goes on.</p>
+
+      <section>
+        <h2>Aero English</h2>
+        <ul class="rows"><li><span class="k">—</span><span class="empty">Nothing yet.</span></li></ul>
+      </section>
+      <section>
+        <h2>General English</h2>
+        <ul class="rows"><li><span class="k">—</span><span class="empty">Nothing yet.</span></li></ul>
+      </section>
+      <section>
+        <h2>Tutorials</h2>
+        <ul class="rows"><li><span class="k">—</span><span class="empty">Nothing yet.</span></li></ul>
+      </section>
+      <section>
+        <h2>Self-Study</h2>
+        <ul class="rows">
+          <li>
+            <span class="k">L1</span>
+            <span><span class="t">ENR 1–4</span>
+              <details>
+                <summary>Vocabulary</summary>
+                <div class="doc">
+                  <dl>
+                    <dt>to jettison fuel</dt>
+                    <dd>To dump fuel in flight to make the aircraft lighter, so that it can land.</dd>
+                    <dt>a seizure</dt>
+                    <dd>A sudden malfunction of the brain: the person freezes, or has uncontrolled physical reactions and movements.</dd>
+                  </dl>
+                </div>
+              </details>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+        if (focus) tab.focus();
+        history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { select(t); });
+        t.addEventListener("keydown", function (e) {
+          var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+          if (j === null) return;
+          e.preventDefault();
+          select(tabs[(j + tabs.length) % tabs.length], true);
+        });
+      });
+      var fromHash = document.getElementById("t-" + location.hash.slice(1));
+      if (fromHash) select(fromHash);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #141414;
+  --fg: #b9b6b0;
+  --muted: #77746e;
+  --strong: #f2f0ec;
+  --accent: #e8b86a;
+  --link: #7fb2ff;
+  --rule: #2a2a2a;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f2ee;
+    --fg: #55524c;
+    --muted: #8d8980;
+    --strong: #161513;
+    --accent: #a8641a;
+    --link: #1f5fd1;
+    --rule: #dcd8d0;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.7 "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font-size: 17px; font-weight: 500; color: var(--strong); }
+h1 span { color: var(--accent); }
+
+a { color: var(--link); text-decoration: none; text-underline-offset: .25em; }
+a:hover { text-decoration: underline; }
+
+button {
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.muted { color: var(--muted); }
+
+/* « soon » : petite étiquette, jamais cliquable */
+.soon { color: var(--muted); }
+.soon small {
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin-left: .35em;
+  padding: 0 .4em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  vertical-align: 1px;
+}
+
+/* bouton qui déplie : + / − */
+.toggle::after {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+  margin-left: .45ch;
+  color: var(--muted);
+}
+.toggle[aria-expanded="true"]::after { content: "−"; color: var(--accent); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity .22s var(--ease), transform .22s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+}
