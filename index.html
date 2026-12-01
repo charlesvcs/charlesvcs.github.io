@@ -39,6 +39,7 @@
       margin-top: .35rem;
       padding-left: .1ch;
     }
+    .sub .sub { padding-left: 2.1ch; }
     .sub::before { content: "↳"; color: var(--muted); margin-right: 1.1ch; }
     .sub .row { display: inline-flex; gap: .4rem 1.5rem; }
   </style>
@@ -66,7 +67,26 @@
       <div id="p-enac" class="sub reveal" hidden>
         <span class="row">
           <a href="enac/anglais.html">Anglais</a>
+          <button class="toggle" aria-expanded="false" aria-controls="p-mcta">MCTA</button>
         </span>
+
+        <div id="p-mcta" class="sub reveal" hidden>
+          <span class="row">
+            <button class="toggle" aria-expanded="false" aria-controls="p-pratique">Pratique</button>
+          </span>
+
+          <div id="p-pratique" class="sub reveal" hidden>
+            <span class="row">
+              <button class="toggle" aria-expanded="false" aria-controls="p-adi">ADI</button>
+            </span>
+
+            <div id="p-adi" class="sub reveal" hidden>
+              <span class="row">
+                <a href="enac/mcta/pratique/adi/reviser-phase.html">Reviser_Phase</a>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
   </main>
@@ -80,7 +100,7 @@
       a.title = u + "@" + d;
     })();
 
-    // Un seul volet ouvert à la fois.
+    // Un seul volet ouvert à la fois par niveau.
     (function () {
       var toggles = document.querySelectorAll(".toggle");
       function set(btn, open) {
@@ -92,12 +112,16 @@
         } else {
           p.classList.remove("in");
           p.hidden = true;
+          p.querySelectorAll(".toggle").forEach(function (child) { set(child, false); });
         }
       }
       toggles.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var open = btn.getAttribute("aria-expanded") !== "true";
-          toggles.forEach(function (b) { if (b !== btn) set(b, false); });
+          var row = btn.closest(".row");
+          row.querySelectorAll(":scope > .toggle").forEach(function (b) {
+            if (b !== btn) set(b, false);
+          });
           set(btn, open);
         });
       });
