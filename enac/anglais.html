@@ -61,6 +61,7 @@
       border-top: 1px solid var(--rule);
     }
     .rows > li:last-child { border-bottom: 1px solid var(--rule); }
+    .rows > li > :last-child { min-width: 0; }
     .rows .k { color: var(--muted); }
     .rows .t { color: var(--strong); }
     .rows .d { display: block; color: var(--fg); }
@@ -84,6 +85,23 @@
     .doc dt { color: var(--muted); }
     .doc dd + dt { margin-top: .4rem; }
     .doc q { font-style: italic; }
+    .pdf {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: var(--bg);
+    }
+    .pdf-fallback {
+      padding: 1rem;
+      color: var(--muted);
+    }
+    .pdf-link {
+      display: inline-block;
+      margin-top: .45rem;
+      font-size: 13px;
+    }
 
     .empty { color: var(--muted); }
 
@@ -191,7 +209,22 @@
 
       <section>
         <h2>Aero English</h2>
-        <ul class="rows"><li><span class="k">—</span><span class="empty">Nothing yet.</span></li></ul>
+        <ul class="rows">
+          <li>
+            <span class="k">Task 1</span>
+            <span><span class="t">En Route — Spain’s airspace</span>
+              <details>
+                <summary>Presentation</summary>
+                <div class="doc">
+                  <object class="pdf" type="application/pdf" data-src="Anglais/task1.pdf#view=Fit" aria-label="En Route — Spain’s airspace (PDF)">
+                    <p class="pdf-fallback">Inline preview unavailable in this browser. <a href="Anglais/task1.pdf" target="_blank" rel="noreferrer">Open the PDF</a>.</p>
+                  </object>
+                  <a class="pdf-link" href="Anglais/task1.pdf" target="_blank" rel="noreferrer">Open PDF ↗</a>
+                </div>
+              </details>
+            </span>
+          </li>
+        </ul>
       </section>
       <section>
         <h2>General English</h2>
@@ -249,6 +282,18 @@
       });
       var fromHash = document.getElementById("t-" + location.hash.slice(1));
       if (fromHash) select(fromHash);
+
+      document.querySelectorAll("details").forEach(function (d) {
+        d.addEventListener("toggle", function () {
+          if (!d.open) return;
+          d.querySelectorAll("object[data-src]").forEach(function (obj) {
+            var next = obj.cloneNode(true);
+            next.setAttribute("data", next.getAttribute("data-src"));
+            next.removeAttribute("data-src");
+            obj.parentNode.replaceChild(next, obj);
+          });
+        });
+      });
     })();
   </script>
 </body>
