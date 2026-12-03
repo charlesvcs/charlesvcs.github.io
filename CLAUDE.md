@@ -8,7 +8,7 @@ Inspiré de https://bryth.dev (une seule page de quelques lignes, police mono, l
 
 - `index.html` — page d'accueil (FR). Nom, une ligne « Élève ingénieur à l'ENAC », contact, puis une rangée de liens :
   - `Code +` → volet Codeberg / GitHub (compte **charlesvcs** sur les deux)
-  - `ENAC +` → volet `Anglais` → `enac/anglais.html`, et `MCTA +` → `Pratique +` → `ADI +` → `Reviser_Phase` → `enac/mcta/pratique/adi/reviser-phase.html` (copie de `ADI Maryse Bastié.html`)
+  - `ENAC +` → volet `Anglais` → `enac/anglais.html`, et `MCTA +` → `Pratique +` → `ADI +` → `Reviser_Phase` (`enac/mcta/pratique/adi/reviser-phase.html`, copie de `ADI Maryse Bastié.html`) et `ADI Simu +` → `Livrets` (`https://adilivrets.vercel.app/`)
   - `Email` → adresse assemblée en JS (anti-robots), jamais en clair dans le HTML
   - `Matrix` + étiquette `soon` : pas encore d'adresse, non cliquable. Quand Charles la donne, en faire un lien et retirer `soon`.
   - Un seul volet ouvert à la fois, Échap ferme.
