@@ -55,6 +55,13 @@
         <button class="toggle" aria-expanded="false" aria-controls="p-enac">ENAC</button>
         <a id="mail" href="#">Email</a>
         <span class="soon">Matrix<small>soon</small></span>
+        <button class="toggle" aria-expanded="false" aria-controls="p-btc">Bitcoin</button>
+      </div>
+
+      <div id="p-btc" class="sub reveal" hidden>
+        <span class="row">
+          <button id="btc-addr" class="muted" title="Copier l'adresse Bitcoin"></button>
+        </span>
       </div>
 
       <div id="p-code" class="sub reveal" hidden>
@@ -105,6 +112,23 @@
       var a = document.getElementById("mail");
       a.href = "mailto:" + u + "@" + d;
       a.title = u + "@" + d;
+    })();
+
+    // Adresse Bitcoin assemblée au chargement, pour éviter les moissonneurs d'adresses.
+    (function () {
+      var a = ["bc1q", "lmn", "xdc95smlmephgecrur8954z3jy7atxadgya"].join("");
+      var b = document.getElementById("btc-addr");
+      b.textContent = a;
+      b.title = a + " — cliquer pour copier";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(a).then(function () {
+          b.classList.add("muted");
+          b.style.color = "";
+          var t = b.textContent;
+          b.textContent = "copiée ✓";
+          setTimeout(function () { b.textContent = t; }, 1200);
+        });
+      });
     })();
 
     // Un seul volet ouvert à la fois par niveau.
